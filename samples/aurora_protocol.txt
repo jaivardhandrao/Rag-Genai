@@ -1,0 +1,32 @@
+AURORA PROTOCOL — Internal Reference Manual
+Document ID: AP-2031-A
+Classification: Internal Use Only
+
+1. OVERVIEW
+The Aurora Protocol is a fictional internal communication standard designed for the Helios research division. It governs how field researchers transmit telemetry from the Cygnus-7 deep-sea probe to the surface vessel R/V Lighthouse. The protocol was authored by Dr. Mira Velasquez in 2031 and is named after the auroral compression scheme it relies upon.
+
+2. CORE COMPONENTS
+The protocol has four core components:
+  a. Beacon Frame — a 64-byte handshake packet sent every 12 seconds.
+  b. Telemetry Burst — a variable-length payload of up to 4096 bytes, encoded with the Polaris-9 codec.
+  c. Integrity Sigil — a 16-byte BLAKE3 digest appended to every burst.
+  d. Quiet Window — a mandatory 200ms silence period after each burst.
+
+3. AUTHORS AND CONTRIBUTORS
+Lead author: Dr. Mira Velasquez. Contributors: Dr. Anil Rao (codec design), Eng. Petra Lindgren (firmware), and intern Soo-Jin Park (test harness). The protocol was peer-reviewed by the Cygnus Standards Committee on 14 March 2031.
+
+4. ERROR CODES
+  - AP-001: Beacon frame missing for more than 30 seconds.
+  - AP-014: Integrity Sigil mismatch — burst is rejected and re-requested.
+  - AP-027: Quiet Window violated by surface noise; logged and ignored.
+  - AP-099: Reserved for catastrophic loss of carrier signal.
+
+5. OPERATIONAL LIMITS
+The Aurora Protocol is rated for depths up to 4,200 meters and ambient temperatures between -2 °C and 38 °C. Above these limits, the Polaris-9 codec degrades and the surface vessel must fall back to the legacy Borealis-3 protocol.
+
+6. CHANGE LOG
+  v1.0 — 2031-03-14: Initial release.
+  v1.1 — 2031-07-02: Increased Telemetry Burst limit from 2048 to 4096 bytes.
+  v1.2 — 2031-11-19: Added error code AP-099.
+
+END OF DOCUMENT.
